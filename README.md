@@ -15,3 +15,4 @@ A simple text analysis tool that give you details about text given it. This is b
 - vowelCount: the total number of vowels in the string
 - consonantCount: the total number of consonants in the string
 - paragraphCount: the total number of paragraphs in the string
+
