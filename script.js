@@ -3,7 +3,6 @@
 //   - wordCount: the total number of words in the string
 //   - charCount, including spaces: the total number of characters in the string (including spaces)
 //   - charCount, excluding spaces: the total number of characters in the string (excluding spaces)
-//   - averageWordLength: the average length of the words in the string
 //   - longestWord: the longest word in the string
 //  - shortestWord: the shortest word in the string
 //  - sentnceCount: the total number of sentences in the string
@@ -20,6 +19,7 @@ const analyzeTextContent = (text_content)=>{
     results.word_count = getWordCount(text_content);
     results.character_count_with_spaces = getCharacterCountWithSpaces(text_content);
     results.character_count_without_spaces = getCharacterCountWithoutSpaces(text_content);
+    results.longest_word = getLongestWord(text_content)
     
     return results;
 };
@@ -44,6 +44,31 @@ function getCharacterCountWithoutSpaces(text_content){
     let cleaned_text = removePuntuations(text_content);
     return cleaned_text.split(" ").join("").length;
 };
+
+// accepts a text content and return the longest word and the amount it is
+function getLongestWord(text_content){
+    let cleaned_text = removePuntuations(text_content);
+
+    // change string to array 
+    let content_array = cleaned_text.split(" ");
+
+    // set the first word in the array as the longest word from the beginning 
+    let longest_word = {actual_word:content_array[0], char_count:content_array[0].length};
+
+    // check for the longest word by comparing existing longest word to other words in the array  and update detail if  a new long word is found 
+    content_array.forEach(word => {
+        if(word.length > longest_word.char_count){
+
+            // update longest_word if a new word is longer than the exsiting long word 
+            longest_word.actual_word = word;
+            longest_word.char_count = word.length;
+        }
+    });
+
+
+    return longest_word;
+
+}
 
 
 //accepts a text content and remove all puntuation marks
