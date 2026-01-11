@@ -19,7 +19,8 @@ const analyzeTextContent = (text_content)=>{
     results.word_count = getWordCount(text_content);
     results.character_count_with_spaces = getCharacterCountWithSpaces(text_content);
     results.character_count_without_spaces = getCharacterCountWithoutSpaces(text_content);
-    results.longest_word = getLongestWord(text_content)
+    results.longest_word = getLongestWord(text_content);
+    results.shortest_word = getShortesWord(text_content);
     
     return results;
 };
@@ -71,6 +72,33 @@ function getLongestWord(text_content){
 }
 
 
+// accepts a text content and return the shortest word and the amount it is
+function getShortesWord(text_content){
+    let cleaned_text = removePuntuations(text_content);
+    let content_array = cleaned_text.split("");
+
+      // set the first word in the array as the longest word from the beginning 
+    let shortest_word = {actual_word:content_array[0], char_count:content_array[0].length};
+
+    // check for the shortest word by comparing existing shortest word to other words in the array  and update detail if  a new short word is found 
+    content_array.forEach(word => {
+        if(word.length < shortest_word.char_count){
+
+            // update longest_word if a new word is longer than the exsiting long word 
+            shortest_word.actual_word = word;
+            shortest_word.char_count = word.length;
+        }
+    });
+
+    return shortest_word;
+}
+
+function getSentenceCount(text_content){
+    
+}
+
+
+//HELPER METHOD
 //accepts a text content and remove all puntuation marks
 function removePuntuations(text_content){
     return text_content.replace(/[^\w\s]/g, '');
