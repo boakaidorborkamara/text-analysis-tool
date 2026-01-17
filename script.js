@@ -1,14 +1,6 @@
-// - create a function called analynizetext that takes a string as input
-// - the function should return an object with the following properties:
-//   - wordCount: the total number of words in the string
-//   - charCount, including spaces: the total number of characters in the string (including spaces)
-//   - charCount, excluding spaces: the total number of characters in the string (excluding spaces)
-//   - longestWord: the longest word in the string
-//  - shortestWord: the shortest word in the string
-//  - sentnceCount: the total number of sentences in the string
-// - vowelCount: the total number of vowels in the string
-// - consonantCount: the total number of consonants in the string
-// - paragraphCount: the total number of paragraphs in the string
+let text_input = document.getElementById("textInput");
+
+console.log("text input", text_input);
 
 // This function accepts a text content, analyze the content and return an object containing the analysis result 
 const analyzeTextContent = (text_content)=>{
