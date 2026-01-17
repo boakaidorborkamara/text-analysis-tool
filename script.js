@@ -1,10 +1,18 @@
 let text_input = document.getElementById("textInput");
+let analyze_btn = document.getElementById("analyzeBtn");
+let clear_btn = document.getElementById("clearBtn");
 
-console.log("text input", text_input);
+
 
 // This function accepts a text content, analyze the content and return an object containing the analysis result 
 const analyzeTextContent = (text_content)=>{
-    console.log("analyzing text content...");
+    console.log("analyzing text content...", text_content);
+
+    let errors = validateTextInput(text_content);
+    if(errors){
+        displayErrorMsg(errors);
+        return;
+    }
 
     let results = {};
 
@@ -14,6 +22,7 @@ const analyzeTextContent = (text_content)=>{
     results.longest_word = getLongestWord(text_content);
     results.shortest_word = getShortesWord(text_content);
     
+    console.log(results);
     return results;
 };
 
@@ -96,5 +105,20 @@ function removePuntuations(text_content){
     return text_content.replace(/[^\w\s]/g, '');
 };
 
+function validateTextInput(value){
+    if(value.trim().length === 0){
+        return "Add atleast one sentence to analyze!";
+    }
+}
 
-console.log(analyzeTextContent(("I am a boy.")));
+function displayErrorMsg(err_msg){
+    alert(err_msg);
+}
+
+
+
+analyze_btn.addEventListener("click", (e)=>{
+    console.log(e.target);
+
+    analyzeTextContent(text_input.value);
+});
