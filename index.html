@@ -4,54 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Text Analysis Tool</title>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&family=Crimson+Text:ital@0;1&display=swap" rel="stylesheet"> -->
+     <link rel="stylesheet" href="./style.css">
+    
 </head>
 <body>
+    <div class="container">
+        <header>
+            <h1>Text Analysis Tool</h1>
+            <p class="subtitle">Dive deep into your writing with comprehensive text metrics</p>
+        </header>
 
-
-    <section>
-        <h1>Text Analysis Tool</h1>
-        <p>Dive deep into your writing with comprehensive text metrics</p>
-    </section>
-
-    <section>
-        <div>
-            <h3>
-                <span>|</span>Text Input
-            </h3>
-            <input type="text" placeholder="Paste or type your text here... Start analyzing to see comprehensive insights about your writing.">
-            <div>
-                <button>ANALYZE</button>
-                <button>CLEAR</button>
-            </div>
-        </div>
-
-        <!-- Quick Stats  -->
-        <div>
-             <h3>
-                <span>|</span>Quick Stats
-            </h3>
-            
-            <div>
-                <p>Enter text and click Analyze</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Detailed analysis  -->
-     <section>
-         <div>
-             <h3>
-                <span>|</span>Quick Stats
-            </h3>
-            
-            <div>
-                <div>
-                    <p>Reading Time</p>
-                    <p>1 minute</p>
+        <div class="content">
+            <div class="card">
+                <h2>Text Input</h2>
+                <textarea id="textInput" placeholder="Paste or type your text here... Start analyzing to see comprehensive insights about your writing."></textarea>
+                <div class="button-group">
+                    <button class="btn-analyze" onclick="analyzeText()">Analyze</button>
+                    <button class="btn-clear" onclick="clearText()">Clear</button>
                 </div>
             </div>
+
+            <div class="card">
+                <h2>Quick Stats</h2>
+                <div id="statsContainer" class="empty-state">
+                    <p>📝 Enter text and click Analyze</p>
+                </div>
+            </div>
+
+            <div class="insights" id="insightsContainer" style="display: none;">
+                <h2>Detailed Analysis</h2>
+                <div id="insightsContent"></div>
+            </div>
         </div>
-     </section>
-     
+    </div>
+
 </body>
 </html>
